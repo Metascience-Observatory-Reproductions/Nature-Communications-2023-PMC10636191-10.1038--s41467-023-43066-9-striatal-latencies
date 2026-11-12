@@ -50,8 +50,7 @@ for i, p in enumerate(msn):
     n_ok += ok
     out.append({"data_index": i, "sheet_row": rows[i]["row"], "published": repr(float(p)),
                 "generated": "" if not claimed else repr(float(gen[i])),
-                "abs_diff": "" if not claimed else f"{abs(p - gen[i]):.3g}",
-                "match": "yes" if ok else ("NO" if claimed else "not claimed")})
+                "diff": "" if not claimed else ("0" if p == gen[i] else f"{p - gen[i]:.2e}")})
 
 with open(HERE / "compare.csv", "w", newline="") as f:
     w = csv.DictWriter(f, list(out[0]))

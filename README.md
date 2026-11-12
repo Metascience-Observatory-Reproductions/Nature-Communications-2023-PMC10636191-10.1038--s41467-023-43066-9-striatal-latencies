@@ -1,13 +1,10 @@
-# PMC10636191: striatal neuron response latencies (Supplementary Fig. 5g)
+# Reproducing data in "Nigrostriatal dopamine modulates the striatal-amygdala pathway in auditory fear conditioning" with a random number generator
 
 **Paper.** Chen A. P. F., Chen L., Shi K. W., Cheng E., Ge S., Xiong Q. "Nigrostriatal dopamine
 modulates the striatal-amygdala pathway in auditory fear conditioning." *Nature Communications*
 2023; 14: 7231. [doi:10.1038/s41467-023-43066-9](https://doi.org/10.1038/s41467-023-43066-9) ·
 [Europe PMC](https://europepmc.org/article/PMC/PMC10636191). SUNY Stony Brook.
 
-**Funding stated.** National Institutes of Health: DC016746 and DC017470 to Q. Xiong; F30
-DC018214 to A. P. F. Chen; NS089770, AG046875 and NS104868 to S. Ge. Also a Stony Brook
-University internal fund to Q. Xiong.
 
 **Dataset.** The Source Data file (`41467_2023_43066_MOESM4_ESM.xlsx`), sheet `Suppl Fig 5G`,
 holds the response latencies plotted in Supplementary Fig. 5g, in three columns: "SNc Indivudal
@@ -84,19 +81,9 @@ and reports them; `replay.py` also writes `compare.csv` and exits non-zero on an
 - **Why the values were generated.** A placeholder column that was never replaced would fit; so
   would padding a small set of real measurements up to the stated n.
 
-## How it was found
-
-The `rngdetect` screen of supplementary spreadsheets in the PMC Open Access corpus flagged it
-(2026-11-10). It reported 4 tier-1 hits on the MSN column, all MATLAB default stream (`numpy_legacy`
-seed 5489 uniform), with 180-711 bits of excess evidence. The block structure, the plotted panel and
-the tests were then checked by hand (2026-11-11).
-
-A second paper from the same group (PMC12002635, *PLOS Biology* 2025,
-doi:10.1371/journal.pbio.3003092) has generated values in its S1 Data; it is documented
-separately.
-
 ## Status
 
+- Found with `rngdetect` version 0.1.0 (PMC Open Access supplementary-spreadsheet screen, 2026-11-10).
 - The authors and the journal have not been contacted.
 - This folder documents a reproducible numerical match. It does not establish how or why the
   values entered the source data and the figure.
@@ -104,6 +91,10 @@ separately.
 `sources/` (not committed) holds the Source Data workbook, the Supplementary Information PDF and
 the article's Europe PMC XML for local reference, all from the PMC Open Access bucket
 (`pmc-oa-opendata`, MD5-checked).
+
+## Related reproductions
+
+- [PMC12002635-zona-incerta-source-data](https://github.com/Metascience-Observatory-Reproductions/PMC12002635-zona-incerta-source-data): Chen L., …, Chen A. P. F., Chen L., Kim T. A., Xiong Q., *PLOS Biology* 2025, doi:10.1371/journal.pbio.3003092. Three shared authors (Allen P. F. Chen, Lu Chen, Qiaojie Xiong), same laboratory at Stony Brook. Its S1 Data contains values from the same MATLAB default stream; unlike here, they are not what the published figures plot.
 
 ## About this reproduction
 
@@ -113,18 +104,9 @@ scripts are self-contained (NumPy, and MATLAB/GNU Octave or R where the authors 
 that language), so you do not need to trust any detection tool: run them and compare the output
 with the published values.
 
-**How it was found.** The case comes from the `rngdetect` screen of the supplementary spreadsheets in the PMC Open Access subset.
-- **Index.** The screen indexes the output streams of common generators (NumPy legacy and
-  `default_rng`, R, MATLAB, Stata, Python `random`) for 1,104 seeds that people actually type.
-- **Search.** It looks for columns that equal `a + b × stream` within rounding, at any stream
-  position.
-- **Threshold.** A column is reported only when the chance of an accidental match is below
-  2^−36 per column. That threshold already accounts for the size of the search.
-- **Calibration.** 1,104 random 63-bit seeds that nobody would type gave no hits on the pilot.
-
-The match was then replayed independently and reviewed against the paper's text. The scripts
+The match was replayed independently and reviewed against the paper's text. The scripts
 and this write-up were prepared with AI assistance (Claude); `replay.py` fails unless every
-published cell is reproduced, and CI reruns it on every push.
+published cell is reproduced.
 
 **Reading it.** A reproduced column shows that the published numbers equal a generator's
 output. It does not show how they got there. There can be innocent explanations, such as a
@@ -141,7 +123,7 @@ unexplained.
 | `replay.py` | regenerates the values with NumPy and compares every cell; exits non-zero on any mismatch |
 | `replay.m` / `replay.R` | the same recipe in MATLAB/Octave or R |
 | `checks.py` | internal-consistency checks that need no generator |
-| `compare.csv` | published vs regenerated values, written by `replay.py` |
+| `compare.csv` | published value, generated value (the generator's exact output) and diff (published − generated), written by `replay.py` |
 | `sources/` | downloaded papers and data for local reference; not committed (see `.gitignore`) |
 
 ## Run
@@ -149,3 +131,5 @@ unexplained.
     pip install -r requirements.txt
     python replay.py
     python checks.py
+
+**Funding stated** (Acknowledgements). "This work was supported by the National Institutes of Health (DC016746 and DC017470 to Q.X.; F30DCDC018214 to A.P.F.C.; NS089770, AG046875, and NS104868 to S.G.) and Stony Brook University internal fund (to Q.X.)."
