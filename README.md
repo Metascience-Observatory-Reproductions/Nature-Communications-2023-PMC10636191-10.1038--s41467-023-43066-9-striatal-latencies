@@ -94,7 +94,7 @@ the article's Europe PMC XML for local reference, all from the PMC Open Access b
 
 ## Related reproductions
 
-- [PLoSBiol-2025-PMC12002635-10.1371--journal.pbio.3003092-zona-incerta-source-data](https://github.com/Metascience-Observatory-Reproductions/PLoSBiol-2025-PMC12002635-10.1371--journal.pbio.3003092-zona-incerta-source-data): Chen L., …, Chen A. P. F., Chen L., Kim T. A., Xiong Q., *PLOS Biology* 2025, doi:10.1371/journal.pbio.3003092. Three shared authors (Allen P. F. Chen, Lu Chen, Qiaojie Xiong), same laboratory at Stony Brook. Its S1 Data contains values from the same MATLAB default stream; unlike here, they are not what the published figures plot.
+- [PLOS-Biology-2025-PMC12002635-10.1371--journal.pbio.3003092-zona-incerta-source-data](https://github.com/Metascience-Observatory-Reproductions/PLOS-Biology-2025-PMC12002635-10.1371--journal.pbio.3003092-zona-incerta-source-data): Chen L., …, Chen A. P. F., Chen L., Kim T. A., Xiong Q., *PLOS Biology* 2025, doi:10.1371/journal.pbio.3003092. Three shared authors (Allen P. F. Chen, Lu Chen, Qiaojie Xiong), same laboratory at Stony Brook. Its S1 Data contains values from the same MATLAB default stream; unlike here, they are not what the published figures plot.
 
 ## About this reproduction
 
