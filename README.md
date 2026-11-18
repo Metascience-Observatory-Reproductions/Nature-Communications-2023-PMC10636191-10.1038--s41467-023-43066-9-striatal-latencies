@@ -19,6 +19,10 @@ striatal neuronal ROI (n = 188 from 6 mice). Error bars are SEM (Mann-Whitney te
 from those of striatal DA sensor recording, but significantly shorter than those of striatal
 neuronal ROI (Supple. Fig. 5g)".
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Finding
 
 **163 of the 183 MSN latencies** are MATLAB's default random stream, scaled:
@@ -161,7 +165,3 @@ cover the rest of the reproduction.
     cd rngdetect_replay_kit && python replay.py && octave --no-gui --quiet replay.m
 
 **Funding stated** (Acknowledgements). "This work was supported by the National Institutes of Health (DC016746 and DC017470 to Q.X.; F30DCDC018214 to A.P.F.C.; NS089770, AG046875, and NS104868 to S.G.) and Stony Brook University internal fund (to Q.X.)."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
